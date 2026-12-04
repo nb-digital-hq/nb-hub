@@ -1,0 +1,17 @@
+{
+  "name": "nb-hub",
+  "version": "1.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "verify": "node scripts/verify.mjs",
+    "check:docs": "node scripts/check-docs.mjs",
+    "verify:desktop": "node scripts/verify-desktop.mjs",
+    "build:preview": "node scripts/build-preview.mjs",
+    "open:preview": "bash scripts/open-preview.sh"
+  }
+}

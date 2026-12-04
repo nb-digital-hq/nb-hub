@@ -1,0 +1,16 @@
+NB Hub
+Copyright 2026 The NB Hub Authors
+
+This product includes software developed by NB Digital contributors and third parties.
+Dependency licenses and their complete texts are described in THIRD-PARTY-NOTICES.md.
+
+Common UI icon geometries derive from the Apache-2.0 NB Sound and NB Books catalogs,
+Copyright their respective authors. Their shared master is maintained in the NB Digital
+suite design catalog; provenance and synchronization are recorded in docs/design/icons.md.
+
+Licensed under the Apache License, Version 2.0. See LICENSE.
+
+"NB", "NB Digital" and "NB Hub" are trademarks of NB Digital. The Apache License
+licenses the code; it does not grant rights to use these marks, except for reasonable
+and customary attribution as provided in section 6. Modified distributions must not imply
+endorsement or official identity. See docs/legal/trademark.md.

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "source": "nb-digital-hq/suite-icons",
+  "license": "Apache-2.0",
+  "files": {
+    "iconos.ts": "d77907737555edacf84c8979cbcb66bb4762b6f9c3f35dd25031e3e4df3ab7cd",
+    "SuiteIcon.svelte": "1e1ceddfb39217640f5c28bc2f5a0d70faeaee45e7361ffd19cf3d12098e5d2b"
+  },
+  "upstream": {
+    "NB_Sound": "7c49daf2d6f8075b1aebe519cdbe6c1440e7b103c2a4e16e41760b0ea9c76bd6",
+    "NB_Books": "1f97c7caaebd2b9ea4fd4cfbc0cd78dc42278c0c6b9ebb27f89cb8db8e2a91b8"
+  },
+  "logos": {
+    "NB_Books.svg": "edb06186bfbcb0f9d5333150e893d9128295e9438de36ce8550382d07c6fddf7",
+    "NB_Capital.svg": "98b00c5e865cecf022ab8552f6cc87833c070baf5f17e8d67336b1466326fa52",
+    "NB_Hub.svg": "12eee857447f6110c5d30c36d1c43eb7337a8bea673f27199536b336c7efc79a",
+    "NB_Memory.svg": "5b7afb5754b21b61a84001ba89a9823ce0bda4a0d54fabd2d9fceef9f406f22f",
+    "NB_SelfCare.svg": "35d6dba362bbb0d323fcbd2758a581e607b4c7b4bf6711259b6930e7ccfcc991",
+    "NB_Sound.svg": "e7c845ba481e78eeeba7cf1f47af05ea6b7a64255adf1f798329a3bae72c1f40",
+    "NB_Vault.svg": "b10d2d7ec3c985ef9c86ce4103c84f057e0a00f495d3f6649f3623b600e928ad"
+  }
+}

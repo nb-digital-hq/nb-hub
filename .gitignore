@@ -1,0 +1,12 @@
+/target/
+**/node_modules/
+*.log
+.DS_Store
+Thumbs.db
+
+**/target/
+/apps/desktop/dist/
+/apps/desktop/src-tauri/gen/
+/apps/desktop/src-tauri/binaries/
+
+__pycache__/

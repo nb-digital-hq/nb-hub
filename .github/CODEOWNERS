@@ -1,0 +1,12 @@
+# Code owners of NB Hub
+#
+# Approval from the owner of an area is required to merge changes to it.
+
+*                                   @nb-digital-hq/maintainers
+
+/docs/legal/                        @nb-digital-hq/maintainers
+/docs/adr/                          @nb-digital-hq/maintainers
+/docs/architecture/contracts/       @nb-digital-hq/maintainers
+/.github/workflows/                 @nb-digital-hq/maintainers
+/crates/nb-protocol/                @nb-digital-hq/maintainers
+/distribution/                      @nb-digital-hq/maintainers

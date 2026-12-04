@@ -1,0 +1,147 @@
+/*
+ * Tokens del lenguaje Material (auditoría unificada de NB_Books, NB_Sound, NB_SelfCare y m3-svelte).
+ * Se aplica por defecto y explícitamente bajo `:root[data-style='material']`.
+ */
+
+:root,
+:root[data-style='material'] {
+  /* Escala completa de formas (10 niveles) */
+  --m3-shape-none: 0;
+  --m3-shape-extra-small: 0.25rem;
+  --m3-shape-small: 0.5rem;
+  --m3-shape-medium: 0.75rem;
+  --m3-shape-large: 1rem;
+  --m3-shape-large-increased: 1.25rem;
+  --m3-shape-extra-large: 1.75rem;
+  --m3-shape-extra-extra-large: 3rem;
+  --m3-shape-full: 999px;
+
+  /* Niveles de elevación (0-5) sin dependencia de backdrop-filter */
+  --m3-elevation-0: none;
+  --m3-elevation-1:
+    0 1px 2px 0 color-mix(in srgb, var(--m3c-shadow) 26%, transparent),
+    0 1px 3px 1px color-mix(in srgb, var(--m3c-shadow) 14%, transparent);
+  --m3-elevation-2:
+    0 1px 2px 0 color-mix(in srgb, var(--m3c-shadow) 28%, transparent),
+    0 2px 6px 2px color-mix(in srgb, var(--m3c-shadow) 14%, transparent);
+  --m3-elevation-3:
+    0 1px 3px 0 color-mix(in srgb, var(--m3c-shadow) 28%, transparent),
+    0 4px 8px 3px color-mix(in srgb, var(--m3c-shadow) 15%, transparent);
+  --m3-elevation-4:
+    0 2px 3px 0 color-mix(in srgb, var(--m3c-shadow) 30%, transparent),
+    0 6px 10px 4px color-mix(in srgb, var(--m3c-shadow) 16%, transparent);
+  --m3-elevation-5:
+    0 4px 4px 0 color-mix(in srgb, var(--m3c-shadow) 30%, transparent),
+    0 8px 12px 6px color-mix(in srgb, var(--m3c-shadow) 16%, transparent);
+
+  /* Curvas y tiempos */
+  --nb-duracion-corta: 120ms;
+  --nb-duracion-media: 220ms;
+  --nb-curva: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Roles estructurales */
+  --nb-ancho-lateral: 15rem;
+  --nb-alto-superior: 4rem;
+  --nb-tracking-titulo: 0em;
+  --nb-radio-control: var(--m3-shape-full);
+  --nb-radio-nav: var(--m3-shape-full);
+  --nb-radio-busqueda: var(--m3-shape-full);
+  --nb-radio-segmentado: var(--m3-shape-full);
+  --nb-radio-segmento: var(--m3-shape-full);
+  --nb-radio-campo: var(--m3-shape-medium);
+  --nb-radio-tarjeta: var(--m3-shape-large);
+  --nb-radio-hero: var(--m3-shape-extra-large);
+  --nb-radio-dialogo: var(--m3-shape-extra-large);
+  --nb-radio-popover: var(--m3-shape-medium);
+  --nb-radio-lienzo: var(--m3-shape-extra-large);
+  --nb-margen-carcasa: 0 1rem 1rem 0;
+
+  /* Superficies y bordes */
+  --nb-fondo-ventana: var(--m3c-surface);
+  --nb-fondo-lateral: var(--m3c-surface);
+  --nb-margen-lateral: 0;
+  --nb-radio-lateral: 0;
+  --nb-borde-lateral: 0 solid transparent;
+  --nb-sombra-lateral: none;
+  --nb-fondo-lienzo: var(--m3c-surface-container-low);
+  --nb-borde-lienzo: 0 solid transparent;
+  --nb-borde-tarjeta: 0 solid transparent;
+  --nb-borde-control: 1px solid var(--m3c-outline-variant);
+  --nb-borde-flotante: 1px solid var(--m3c-outline-variant);
+  --nb-sombra-tarjeta: none;
+  --nb-sombra-flotante: var(--m3-elevation-2);
+  --nb-sombra-dialogo: var(--m3-elevation-3);
+
+  /* Capas de estado */
+  --nb-estado-hover: 8%;
+  --nb-estado-foco: 12%;
+  --nb-estado-presionado: 12%;
+  --nb-estado-deshabilitado: 0.38;
+
+  /* Foco */
+  --nb-foco-grosor: 3px;
+  --nb-foco-desfase: 3px;
+}
+/*
+ * Reglas específicas del lenguaje Material sobre la carcasa y controles compartidos.
+ * Conserva la línea base tonal de NB Sound / NB Books / NB SelfCare.
+ */
+
+:root[data-style='material'] .sidebar nav button.active,
+:root[data-style='material'] .sidebar .preferences-link.active {
+  background: var(--m3c-secondary-container);
+  color: var(--m3c-on-secondary-container);
+  font-weight: 700;
+}
+
+:root[data-style='material'] .settings-navigation button.active {
+  background: var(--m3c-primary-container);
+  color: var(--m3c-on-primary-container);
+  font-weight: 700;
+}
+
+:root[data-style='material'] .filters .selected {
+  background: var(--m3c-secondary-container);
+  color: var(--m3c-on-secondary-container);
+  border-color: var(--m3c-primary);
+  font-weight: 600;
+}
+
+:root[data-style='material'] .segmented .chosen {
+  background: var(--m3c-primary);
+  color: var(--m3c-on-primary);
+  font-weight: 600;
+}
+
+:root[data-style='material'] .layout-switcher .chosen {
+  background: var(--m3c-secondary-container);
+  color: var(--m3c-on-secondary-container);
+}
+
+:root[data-style='material'] .switch-track {
+  width: 3rem;
+  height: 1.75rem;
+  border: 2px solid var(--m3c-outline);
+  background: var(--m3c-surface-container-highest);
+}
+
+:root[data-style='material'] .switch-track::before {
+  left: 0.25rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1rem;
+  height: 1rem;
+  background: var(--m3c-outline);
+}
+
+:root[data-style='material'] .contrast-setting input:checked + .switch-track {
+  background: var(--m3c-primary);
+  border-color: var(--m3c-primary);
+}
+
+:root[data-style='material'] .contrast-setting input:checked + .switch-track::before {
+  transform: translate(1.25rem, -50%);
+  width: 1.25rem;
+  height: 1.25rem;
+  background: var(--m3c-on-primary);
+}
