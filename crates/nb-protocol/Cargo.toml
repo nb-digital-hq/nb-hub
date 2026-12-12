@@ -1,0 +1,34 @@
+[package]
+name = "nb-protocol"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[features]
+local = ["dep:getrandom", "dep:rustix", "dep:interprocess", "dep:windows-token", "dep:widestring", "dep:windows-sys", "dep:sysinfo"]
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+zeroize.workspace = true
+getrandom = { workspace = true, optional = true }
+
+[target.'cfg(unix)'.dependencies]
+rustix = { workspace = true, optional = true, features = ["fs"] }
+
+[target.'cfg(windows)'.dependencies]
+interprocess = { workspace = true, optional = true }
+windows-token = { workspace = true, optional = true }
+widestring = { workspace = true, optional = true }
+windows-sys = { workspace = true, optional = true }
+
+# Lista de procesos con API nativa y segura (sin `unsafe` propio) fuera de Linux.
+[target.'cfg(any(windows, target_os = "macos", target_os = "linux"))'.dependencies]
+sysinfo = { version = "0.40.5", optional = true, default-features = false, features = ["system"] }
+
+[lints]
+workspace = true

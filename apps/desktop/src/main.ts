@@ -1,0 +1,14 @@
+import { mount } from 'svelte';
+import App from './App.svelte';
+import './fonts.css';
+import './tokens.css';
+import './palettes.css';
+import './style.css';
+import './lenguajes/material.css';
+import './lenguajes/cupertino.css';
+import './lenguajes/fluent.css';
+import { readInterface, applyFont } from './interface';
+import { applyAppearance, readAppearance } from './appearance';
+applyFont(readInterface().font);
+await applyAppearance(readAppearance(), false);
+mount(App, { target: document.getElementById('app')! });

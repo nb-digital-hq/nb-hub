@@ -1,0 +1,6 @@
+/*
+ * Tokens visuales base de la suite NB Digital (Escritorio).
+ * Importa el contrato estructural común desde los módulos encapsulados de lenguajes de diseño.
+ */
+
+@import './lenguajes/contrato.css';

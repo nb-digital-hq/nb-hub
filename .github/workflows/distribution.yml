@@ -1,0 +1,154 @@
+name: Distribución
+
+on:
+  workflow_dispatch:
+    inputs:
+      sign:
+        description: Firmar y crear un borrador privado después de validar los ocho paquetes
+        required: true
+        default: false
+        type: boolean
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: distribution-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  CARGO_BUILD_JOBS: '2'
+  CARGO_PROFILE_DEV_DEBUG: '0'
+  CARGO_PROFILE_TEST_DEBUG: '0'
+
+jobs:
+  verify:
+    uses: ./.github/workflows/verify.yml
+    with:
+      all_platforms: true
+  packages:
+    name: Paquetes (${{ matrix.os }})
+    needs: verify
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-22.04
+            platform: linux
+          - os: windows-latest
+            platform: win32
+          - os: macos-latest
+            platform: darwin
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dependencias Linux
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf libssl-dev rpm file libfuse2 xdg-utils
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '11.22.0'
+          standalone: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: dtolnay/rust-toolchain@1.98.0
+      - uses: Swatinem/rust-cache@v2
+        with:
+          prefix-key: v1-hub-distribution
+          cache-targets: false
+      - run: pnpm --dir apps/desktop install --frozen-lockfile
+      - run: node scripts/build-distribution.mjs
+      - run: node scripts/distribution-smoke.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hub-${{ matrix.platform }}
+          path: |
+            target/distribution/${{ matrix.platform }}/*.tar.gz
+            target/distribution/${{ matrix.platform }}/*.deb
+            target/distribution/${{ matrix.platform }}/*.rpm
+            target/distribution/${{ matrix.platform }}/*.AppImage
+            target/distribution/${{ matrix.platform }}/*.exe
+            target/distribution/${{ matrix.platform }}/*.msi
+            target/distribution/${{ matrix.platform }}/*.dmg
+          if-no-files-found: error
+          retention-days: 7
+  editorial:
+    name: Firma y borrador
+    needs: packages
+    if: github.ref_type == 'tag' || inputs.sign
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: hub-*
+          merge-multiple: true
+          path: target/editorial
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '11.22.0'
+          standalone: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: dtolnay/rust-toolchain@1.98.0
+      - uses: Swatinem/rust-cache@v2
+        with:
+          prefix-key: v1-hub-editorial
+          cache-targets: false
+      - run: pnpm --dir apps/desktop install --frozen-lockfile
+      - run: cargo build --locked --release -p nbctl
+      - name: Firma y verificación contra el anclaje de Hub
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.HUB_SIGNING_PRIVATE_KEY }}
+        run: node scripts/sign-distribution.mjs target/editorial
+      - name: Comprobar si ya existe la publicación
+        id: release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          version=$(node -p 'require("./apps/desktop/package.json").version')
+          if gh release view "v$version" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Crear publicación inicial
+        if: steps.release.outputs.exists != 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/draft-distribution.mjs target/editorial
+      - name: Preparar el lote para actualizar una publicación existente
+        if: steps.release.outputs.exists == 'true'
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.HUB_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ''
+        run: |
+          version=$(node -p 'require("./apps/desktop/package.json").version')
+          cp THIRD-PARTY-NOTICES.md docs/assets/video/*.mp4 target/editorial/
+          cp CHANGELOG.md target/editorial/NOTAS.md
+          for screenshot in docs/assets/screenshots/*.webp; do
+            cp "$screenshot" "target/editorial/nb-hub-en-${screenshot##*/}"
+          done
+          for screenshot in docs/assets/screenshots/es/*.webp; do
+            cp "$screenshot" "target/editorial/nb-hub-es-${screenshot##*/}"
+          done
+          for screenshot in docs/assets/screenshots/pt/*.webp; do
+            cp "$screenshot" "target/editorial/nb-hub-pt-${screenshot##*/}"
+          done
+          (cd target/editorial && LC_ALL=C sha256sum -- * > SHA256SUMS)
+          pnpm --dir apps/desktop tauri signer sign --app-version "$version" ../../target/editorial/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: steps.release.outputs.exists == 'true'
+        with:
+          name: hub-editorial
+          path: target/editorial/
+          if-no-files-found: error
+          retention-days: 7

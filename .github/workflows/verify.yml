@@ -1,0 +1,61 @@
+name: Verificación
+
+on:
+  workflow_call:
+    inputs:
+      all_platforms:
+        required: false
+        type: boolean
+        default: true
+  workflow_dispatch:
+    inputs:
+      all_platforms:
+        description: Ejecutar también Windows y macOS
+        required: true
+        type: boolean
+        default: true
+  push:
+    paths-ignore: ['**/*.md']
+  pull_request:
+    paths-ignore: ['**/*.md']
+
+permissions:
+  contents: read
+
+env:
+  CARGO_BUILD_JOBS: '2'
+  CARGO_PROFILE_DEV_DEBUG: '0'
+  CARGO_PROFILE_TEST_DEBUG: '0'
+
+jobs:
+  verify:
+    name: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ inputs.all_platforms && fromJSON('["ubuntu-22.04","windows-latest","macos-latest"]') || fromJSON('["ubuntu-22.04"]') }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bibliotecas del escritorio Linux
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf libssl-dev
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '11.22.0'
+          standalone: true
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: '1.98.0'
+          components: rustfmt, clippy
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pnpm --dir apps/desktop install --frozen-lockfile
+      - run: node scripts/verify.mjs
+      - run: cargo run --locked -p nbctl -- ping
+      - run: cargo run --locked -p nbctl -- capabilities
+      - run: cargo run --locked -p nbctl -- host-check
